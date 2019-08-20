@@ -25,4 +25,35 @@ sudo cpanm -v XML::Atom > Devel.xs:28:10: fatal error: 'libxml/xmlmemory.h' file
 **Attempted fix:**
 `brew install libxml2`
 
-no dice.
+no dice. Tried to move file: `mv lib/ClubTriumph/View/FEED.pm lib/ClubTriumph/View/_FEED.pm`. 
+Nope. 
+
+**Fix:**
+Deleted file
+
+***
+
+**Prob:**
+`Can't locate object method "regno" via package "registers" (perhaps you forgot to load "registers"?) at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Form/HTMLcontent.pm line 15, <DATA> line 290.`  
+
+**Fix:** 
+commented `has_field 'registers' => (type => 'Select',multiple => 1,label_column => registers -> regno);` in lib/ClubTriumph/Form/HTMLcontent.pm line 15. 
+
+***
+
+**Prob:**
+Catalyst::Controller::Imager - Imager::File::GIF fails.  
+```
+Can't locate package Catalyst::Controller::Imager for @ClubTriumph::Controller::Image::ISA at /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/darwin-2level/Class/MOP/Class.pm line 957, <DATA> line 290.
+Invalid CODE attributes: Action : Args(0) at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Controller/Image.pm line 61.
+```
+```
+Configuring Imager-File-GIF-0.95 ... GIF: building independently
+GIF: main: includes not found - libraries not found
+GIF: Checking if the compiler can find them on its own
+Warning (mostly harmless): No library found for -lgif
+GIF: Test code failed: Can't link/include 'gif_lib.h', 'stdio.h', 'errno.h', 'string.h', 'gif'
+OS unsupported: GIF libraries or headers not found
+```
+
+**No fix yet**
