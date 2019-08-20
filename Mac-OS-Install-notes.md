@@ -42,6 +42,36 @@ commented `has_field 'registers' => (type => 'Select',multiple => 1,label_column
 ***
 
 **Prob:**
+```
+Couldn't instantiate component "ClubTriumph::Model::ClubTriumphDB", 
+"{UNKNOWN}: Can't locate XML/Feed.pm in @INC (you may need to install the XML::Feed module)
+(@INC contains: /Users/ben/Sites/ClubTriumph/script/../lib /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/darwin-2level /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0 /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/5.28.0/darwin-2level /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/5.28.0) at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Schema/Result/Member.pm line 731, <DATA> line 290.
+```
+
+**Fix:**
+Comment whole `update_blogs` method in `lib/ClubTriumph/Schema/Result/Member.pm`
+
+***
+
+**Prob:**
+```
+Couldn't instantiate component "ClubTriumph::Model::ClubTriumphDB", 
+"{UNKNOWN}: Can't locate Geo/Coder/All.pm in @INC (you may need to install the Geo::Coder::All module)
+(@INC contains: /Users/ben/Sites/ClubTriumph/script/../lib /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/darwin-2level /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0 /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/5.28.0/darwin-2level /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/5.28.0) at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Schema/Result/Member.pm line 776, <DATA> line 290.
+```
+
+**Fix:**
+Replace `location` method in 'lib/ClubTriumph/Schema/Result/Member.pm' with: 
+```
+sub location {
+	my $self = $_[0];
+	return
+}
+```
+
+***
+
+**Prob:**
 Catalyst::Controller::Imager - Imager::File::GIF fails.  
 ```
 Can't locate package Catalyst::Controller::Imager for @ClubTriumph::Controller::Image::ISA at /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/darwin-2level/Class/MOP/Class.pm line 957, <DATA> line 290.
@@ -56,4 +86,19 @@ GIF: Test code failed: Can't link/include 'gif_lib.h', 'stdio.h', 'errno.h', 'st
 OS unsupported: GIF libraries or headers not found
 ```
 
-**No fix yet**
+**No fix yet:**
+Deleted 'lib/ClubTriumph/Controller/Image.pm' in order to proceed.
+
+***
+
+Prob:
+`perl script/clubtriumph_server.pl` results in:
+```
+"my" variable $modified masks earlier declaration in same scope at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Schema/Result/Item.pm line 2042, <DATA> line 290.
+"my" variable $c masks earlier declaration in same scope at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Schema/ResultSet/Entrant.pm line 27, <DATA> line 290.
+"my" variable $password masks earlier declaration in same scope at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Schema/ResultSet/Entrant.pm line 32, <DATA> line 290.
+"my" variable $username masks earlier declaration in same scope at /Users/ben/Sites/ClubTriumph/script/../lib/ClubTriumph/Schema/ResultSet/Entrant.pm line 33, <DATA> line 290.
+Couldn't instantiate component "ClubTriumph::Model::ClubTriumphDB", "class (ClubTriumph::Model::ClubTriumphDB::Menu) must implement materialized_path_columns method! at /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/DBIx/Class/MaterializedPath.pm line 19, <DATA> line 290."Compilation failed in require at /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/Module/Runtime.pm line 314, <DATA> line 290. at /Users/ben/perl5/perlbrew/perls/perl-5.28.0/lib/site_perl/5.28.0/Catalyst/Test.pm line 155.
+```
+
+**No fix yet:**
